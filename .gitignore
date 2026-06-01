@@ -1,0 +1,109 @@
+# strontium-ledgr .gitignore
+# last updated: sometime in may, i keep forgetting to add stuff
+# if something leaks to github again Petrov is going to kill me
+
+# --- node / frontend garbage ---
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+out/
+.cache/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+*.dist-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- THE ACCESS DATABASES. YES ALL THREE. DO NOT COMMIT THESE. ---
+# JIRA-8827: "why is there a 40mb .mdb in the repo" — never again
+legacy_transport_log.mdb
+srn_inventory_archive.mdb
+fallback_manifest_temp.accdb
+*.mdb
+*.accdb
+# honestly just nuke anything Access-shaped
+
+# --- secrets / env (PLEASE) ---
+.env
+.env.*
+!.env.example
+secrets.toml
+config.local.*
+credentials.json
+service_account*.json
+# TODO: move the hardcoded keys in transport_client.py before the audit in july
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+*.secrets
+
+# --- NRC submission staging (do NOT push, ever) ---
+nrc_draft_*/
+submissions/staging/
+Form_741_draft*.pdf
+# форма 741 черновик — не коммитить, спрашивай у меня
+
+# --- IDE / editor ---
+.vscode/
+.idea/
+*.sublime-workspace
+*.suo
+.vs/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- OS misc ---
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# --- logs and runtime ---
+logs/
+*.log
+*.pid
+*.seed
+*.tmp
+tmp/
+temp/
+coverage/
+.coverage
+htmlcov/
+
+# --- build artifacts from the Go transport daemon ---
+# TODO: ask Reinhardt if we still need the old arm64 binary sitting in /bin
+bin/
+*.exe
+*.out
+*.wasm
+strontium-daemon
+strontium-daemon-*
+
+# --- database / local state ---
+*.sqlite
+*.sqlite3
+*.db
+local_isotope_cache/
+# 이거 절대 건드리지 마 — 로컬 캐시 날리면 재동기화 4시간 걸림
